@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tervies Dummy Website – Best Dresses for Women Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf8f5;
+    --dark: #1a1a1a;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --pink: #e8a0a0;
+    --text: #3a3a3a;
+    --muted: #888;
+    --border: #e8e0d5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  .announcement-bar { background: var(--dark); color: #fff; text-align: center; padding: 9px 16px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; overflow: hidden; }
+  .announcement-bar .marquee { display: inline-block; animation: marquee 18s linear infinite; white-space: nowrap; }
+  @keyframes marquee { 0% { transform: translateX(30vw); } 100% { transform: translateX(-100%); } }
+
+  header { background: var(--cream); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 0 40px; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; max-width: 1400px; margin: 0 auto; }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; letter-spacing: 2px; color: var(--dark); text-decoration: none; text-transform: uppercase; }
+  nav { display: flex; gap: 24px; align-items: center; }
+  nav a { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--dark); text-decoration: none; font-weight: 500; position: relative; padding-bottom: 2px; transition: color .2s; }
+  nav a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1px; background:var(--gold); transition:width .3s; }
+  nav a:hover::after { width:100%; }
+  nav a:hover { color: var(--gold); }
+  nav a.sale { color: #c0392b; }
+  .nav-dropdown { position: relative; }
+  .nav-dropdown:hover .dropdown-menu { display: block; }
+  .dropdown-menu { display: none; position: absolute; top: 100%; left: -10px; background: #fff; border: 1px solid var(--border); min-width: 200px; padding: 10px 0; z-index: 200; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+  .dropdown-menu a { display: block; padding: 9px 20px; font-size: 12px; letter-spacing: 1px; white-space: nowrap; }
+  .header-icons { display: flex; gap: 18px; align-items: center; }
+  .header-icons button { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--dark); transition: color .2s; }
+  .header-icons button:hover { color: var(--gold); }
+  .cart-badge { position: relative; }
+  .cart-badge span { position: absolute; top: -8px; right: -8px; background: var(--gold); color: #fff; font-size: 9px; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; font-size: 22px; color: var(--dark); }
+  .mobile-nav { display: none; background: #fff; padding: 20px; border-top: 1px solid var(--border); }
+  .mobile-nav a { display: block; padding: 10px 0; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--dark); text-decoration: none; border-bottom: 1px solid var(--border); }
+
+  /* HERO */
+  .hero { position: relative; overflow: hidden; background: #1a1a1a; height: 90vh; min-height: 500px; }
+  .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; display: flex; align-items: center; }
+  .hero-slide.active { opacity: 1; }
+  .hero-slide .bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .hero-slide:nth-child(1) .bg { background: linear-gradient(135deg, #2c1b0e 0%, #8b5e3c 50%, #c9a96e 100%); }
+  .hero-slide:nth-child(2) .bg { background: linear-gradient(135deg, #0e1a2c 0%, #3c5e8b 50%, #6e9ec9 100%); }
+  .hero-slide:nth-child(3) .bg { background: linear-gradient(135deg, #1a0e2c 0%, #8b3c8b 50%, #c96ec9 100%); }
+  .hero-content { position: relative; z-index: 2; padding: 0 80px; max-width: 700px; }
+  .hero-content .tag { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
+  .hero-content h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 6vw, 72px); color: #fff; line-height: 1.1; font-weight: 300; margin-bottom: 24px; }
+  .hero-content p { color: rgba(255,255,255,.75); font-size: 14px; letter-spacing: .5px; line-height: 1.7; margin-bottom: 36px; max-width: 400px; }
+  .btn-primary { display: inline-block; padding: 14px 36px; background: var(--gold); color: #fff; text-decoration: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; transition: background .3s; }
+  .btn-primary:hover { background: #b8904f; }
+  .btn-outline { display: inline-block; padding: 13px 35px; border: 1px solid #fff; color: #fff; text-decoration: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; margin-left: 14px; transition: background .3s, color .3s; }
+  .btn-outline:hover { background: #fff; color: var(--dark); }
+  .hero-dots { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 5; }
+  .hero-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.4); cursor: pointer; transition: background .3s; }
+  .hero-dots span.active { background: var(--gold); }
+  .hero-arrows { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; display: flex; justify-content: space-between; padding: 0 20px; z-index: 5; }
+  .hero-arrows button { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3); color: #fff; width: 44px; height: 44px; cursor: pointer; font-size: 18px; transition: background .3s; }
+  .hero-arrows button:hover { background: rgba(255,255,255,.25); }
+
+  /* CATEGORIES */
+  .cat-strip { background: #fff; padding: 50px 40px; border-bottom: 1px solid var(--border); }
+  .cat-strip-inner { max-width: 1200px; margin: 0 auto; }
+  .cat-strip h2 { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 40px; }
+  .cat-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .cat-item { text-align: center; text-decoration: none; color: var(--dark); transition: transform .3s; }
+  .cat-item:hover { transform: translateY(-4px); }
+  .cat-item:hover .cat-img { border-color: var(--gold); }
+  .cat-img { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--border); margin: 0 auto 12px; overflow: hidden; transition: border-color .3s; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+  .cat-img.bg1 { background: linear-gradient(135deg, #f5e6d3, #e8c4a0); }
+  .cat-img.bg2 { background: linear-gradient(135deg, #d3e6f5, #a0c4e8); }
+  .cat-img.bg3 { background: linear-gradient(135deg, #f5d3e6, #e8a0c4); }
+  .cat-img.bg4 { background: linear-gradient(135deg, #d3f5d3, #a0e8a0); }
+  .cat-img.bg5 { background: linear-gradient(135deg, #f5f5d3, #e8e8a0); }
+  .cat-img.bg6 { background: linear-gradient(135deg, #e8d3f5, #c4a0e8); }
+  .cat-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; }
+
+  /* SECTION HEADER */
+  .section-header { text-align: center; padding: 60px 20px 40px; }
+  .section-header .eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 12px; }
+  .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 44px); font-weight: 300; color: var(--dark); }
+
+  /* PRODUCTS */
+  .products-section { padding: 0 40px 70px; }
+  .products-inner { max-width: 1400px; margin: 0 auto; }
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .product-card { position: relative; cursor: pointer; }
+  .product-card:hover .product-actions { opacity: 1; transform: translateY(0); }
+  .product-card:hover .product-img .placeholder-img { transform: scale(1.04); }
+  .product-img { position: relative; overflow: hidden; background: #f0ebe4; aspect-ratio: 3/4; }
+  .product-img .placeholder-img { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 48px; flex-direction: column; gap: 8px; transition: transform .5s ease; }
+  .product-img .placeholder-img span.lbl { font-size: 11px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+  .product-badge { position: absolute; top: 14px; left: 14px; background: var(--dark); color: #fff; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 10px; font-weight: 500; }
+  .product-actions { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,.95); padding: 14px; opacity: 0; transform: translateY(10px); transition: all .3s ease; display: flex; gap: 10px; }
+  .btn-add-cart { flex: 1; background: var(--dark); color: #fff; border: none; padding: 11px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: 'Jost', sans-serif; transition: background .2s; }
+  .btn-add-cart:hover { background: var(--gold); }
+  .btn-wishlist { background: none; border: 1px solid var(--border); padding: 11px 14px; cursor: pointer; font-size: 16px; color: var(--muted); transition: all .2s; }
+  .btn-wishlist:hover { border-color: var(--pink); color: var(--pink); }
+  .product-info { padding: 16px 4px 8px; }
+  .product-info h3 { font-size: 13px; font-weight: 400; letter-spacing: .3px; margin-bottom: 6px; color: var(--dark); line-height: 1.4; }
+  .product-stars { color: var(--gold); font-size: 11px; margin-bottom: 6px; }
+  .product-stars span { color: var(--muted); font-size: 10px; margin-left: 4px; }
+  .product-price { font-size: 14px; font-weight: 500; color: var(--dark); }
+  .view-all-wrap { text-align: center; margin-top: 50px; }
+  .btn-view-all { display: inline-block; padding: 13px 40px; border: 1px solid var(--dark); color: var(--dark); text-decoration: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; transition: background .3s, color .3s; }
+  .btn-view-all:hover { background: var(--dark); color: #fff; }
+
+  /* TRUST */
+  .trust-strip { background: var(--dark); padding: 40px; }
+  .trust-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .trust-item { text-align: center; }
+  .trust-icon { font-size: 30px; margin-bottom: 12px; }
+  .trust-item h4 { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-light); font-weight: 500; margin-bottom: 6px; }
+  .trust-item p { font-size: 11px; color: rgba(255,255,255,.5); line-height: 1.5; }
+
+  /* BANNER */
+  .banner-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
+  .banner-item { position: relative; overflow: hidden; cursor: pointer; aspect-ratio: 3/4; }
+  .banner-item .banner-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .6s ease; }
+  .banner-item:hover .banner-bg { transform: scale(1.04); }
+  .banner-item:nth-child(1) .banner-bg { background: linear-gradient(160deg, #3d2b1f 0%, #8c6040 100%); }
+  .banner-item:nth-child(2) .banner-bg { background: linear-gradient(160deg, #1f2b3d 0%, #40608c 100%); }
+  .banner-item:nth-child(3) .banner-bg { background: linear-gradient(160deg, #2b1f3d 0%, #60408c 100%); }
+  .banner-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 60%); }
+  .banner-text { position: absolute; bottom: 30px; left: 30px; right: 30px; color: #fff; }
+  .banner-text .tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 8px; }
+  .banner-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; line-height: 1.2; margin-bottom: 14px; }
+  .banner-text a { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 2px; }
+  .banner-emoji { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-60%); font-size: 80px; opacity: .3; }
+
+  /* ===== FEATURED VIDEOS ===== */
+  .videos-section { background: #fff; padding: 70px 0 50px; }
+  .videos-section .section-header { padding-top: 0; padding-bottom: 30px; }
+  .video-slider-outer { position: relative; }
+  .video-slider-wrap { overflow: hidden; }
+  .video-track { display: flex; gap: 16px; padding: 10px 60px 20px; transition: transform .45s cubic-bezier(.4,0,.2,1); will-change: transform; }
+  .video-card { flex: 0 0 260px; border-radius: 18px; overflow: hidden; position: relative; cursor: pointer; background: #111; box-shadow: 0 4px 20px rgba(0,0,0,.12); transition: transform .3s, box-shadow .3s; }
+  .video-card:hover { transform: translateY(-5px); box-shadow: 0 14px 44px rgba(0,0,0,.22); }
+  .video-card.now-playing { flex: 0 0 290px; }
+  .video-thumb-inner { width: 100%; aspect-ratio: 9/16; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .video-thumb-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .5s ease; }
+  .video-card:hover .video-thumb-bg { transform: scale(1.04); }
+  .video-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65) 0%, rgba(0,0,0,.05) 55%); }
+  .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--dark); transition: transform .2s, background .2s; padding-left: 4px; }
+  .video-card:hover .play-btn { transform: translate(-50%,-50%) scale(1.12); background: #fff; }
+  .now-playing-badge { position: absolute; top: 14px; left: 14px; background: rgba(0,0,0,.72); color: #fff; font-size: 10px; letter-spacing: 1px; padding: 5px 11px; border-radius: 20px; display: flex; align-items: center; gap: 6px; z-index: 3; }
+  .now-playing-badge::before { content:''; width:8px; height:8px; border-radius:50%; background:#e74c3c; display:inline-block; animation: pulsedot 1.2s infinite; }
+  @keyframes pulsedot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+  .mute-btn { position: absolute; bottom: 108px; right: 12px; background: rgba(0,0,0,.55); color: #fff; border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 3; transition: background .2s; }
+  .mute-btn:hover { background: rgba(0,0,0,.8); }
+  .now-playing-card { background: #fff; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .npc-thumb { width: 44px; height: 56px; border-radius: 6px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .npc-info { flex: 1; }
+  .npc-info h4 { font-size: 11px; font-weight: 500; color: var(--dark); line-height: 1.35; margin-bottom: 4px; }
+  .npc-info p { font-size: 12px; color: var(--gold); font-weight: 600; }
+  .npc-arrow { font-size: 18px; color: var(--muted); }
+  .video-slide-btn { position: absolute; top: 42%; transform: translateY(-50%); background: #fff; border: 1px solid var(--border); width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,.12); transition: background .2s, color .2s; color: var(--dark); }
+  .video-slide-btn:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .video-slide-btn.vprev { left: 12px; }
+  .video-slide-btn.vnext { right: 12px; }
+  .video-dots { display: flex; justify-content: center; gap: 8px; padding: 10px 0 0; }
+  .video-dots span { width: 28px; height: 4px; border-radius: 2px; background: var(--border); cursor: pointer; transition: background .3s, width .3s; }
+  .video-dots span.active { background: var(--dark); width: 42px; }
+
+  /* VIDEO MODAL */
+  .vmodal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 800; display: none; align-items: center; justify-content: center; }
+  .vmodal-overlay.open { display: flex; }
+  .vmodal { border-radius: 16px; overflow: hidden; max-width: 380px; width: 90%; position: relative; background: #111; }
+  .vmodal-close { position: absolute; top: -44px; right: 0; background: none; border: none; color: #fff; font-size: 28px; cursor: pointer; z-index: 5; }
+  .vmodal-screen { aspect-ratio: 9/16; display: flex; align-items: center; justify-content: center; position: relative; }
+  .vmodal-bg { position: absolute; inset: 0; }
+  .vmodal-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 60px; opacity: .7; }
+  .vmodal-info { padding: 16px; background: #fff; }
+  .vmodal-info h4 { font-size: 14px; font-weight: 500; margin-bottom: 6px; color: var(--dark); }
+  .vmodal-info p { font-size: 13px; color: var(--gold); font-weight: 600; }
+
+  /* REVIEWS */
+  .reviews-section { padding: 80px 40px; background: #fff; }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 50px; }
+  .review-card { background: var(--cream); padding: 30px; border: 1px solid var(--border); }
+  .review-stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
+  .review-text { font-family: 'Cormorant Garamond', serif; font-size: 16px; line-height: 1.7; color: var(--text); font-style: italic; margin-bottom: 18px; }
+  .review-author { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+  /* SUBSCRIBE */
+  .subscribe-section { background: var(--gold); padding: 50px 40px; }
+  .subscribe-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+  .subscribe-inner h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #fff; font-weight: 300; margin-bottom: 10px; }
+  .subscribe-inner p { font-size: 13px; color: rgba(255,255,255,.8); margin-bottom: 24px; }
+  .subscribe-form { display: flex; max-width: 420px; margin: 0 auto; }
+  .subscribe-form input { flex: 1; padding: 14px 18px; border: none; background: rgba(255,255,255,.9); font-family: 'Jost', sans-serif; font-size: 13px; outline: none; }
+  .subscribe-form button { padding: 14px 24px; background: var(--dark); color: #fff; border: none; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: 'Jost', sans-serif; transition: background .2s; }
+  .subscribe-form button:hover { background: #333; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,.7); padding: 60px 40px 30px; }
+  .footer-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 50px; }
+  .footer-brand .logo-footer { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; letter-spacing: 2px; color: #fff; text-transform: uppercase; display: block; margin-bottom: 16px; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; margin-bottom: 20px; color: rgba(255,255,255,.55); }
+  .social-links { display: flex; gap: 14px; }
+  .social-links a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.6); text-decoration: none; font-size: 14px; transition: all .2s; }
+  .social-links a:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #fff; font-weight: 500; margin-bottom: 20px; }
+  .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,.55); text-decoration: none; margin-bottom: 10px; transition: color .2s; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-contact { font-size: 13px; line-height: 1.9; color: rgba(255,255,255,.55); }
+  .footer-bottom { max-width: 1400px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 11px; color: rgba(255,255,255,.35); letter-spacing: .5px; }
+  .payment-icons { display: flex; gap: 8px; }
+  .payment-icons span { background: rgba(255,255,255,.1); padding: 4px 8px; font-size: 10px; border-radius: 3px; color: rgba(255,255,255,.5); }
+
+  /* CART */
+  .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 500; display: none; }
+  .cart-overlay.open { display: block; }
+  .cart-drawer { position: fixed; top: 0; right: -420px; width: 420px; height: 100vh; background: #fff; z-index: 501; transition: right .35s ease; display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0,0,0,.1); }
+  .cart-drawer.open { right: 0; }
+  .cart-header { padding: 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .cart-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; }
+  .cart-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+  .cart-body { flex: 1; overflow-y: auto; padding: 24px; }
+  .cart-empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .cart-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .cart-item-img { width: 80px; height: 100px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-info h4 { font-size: 13px; font-weight: 400; margin-bottom: 6px; }
+  .cart-item-info p { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .cart-item-price { font-size: 14px; font-weight: 500; }
+  .cart-item-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 16px; align-self: flex-start; }
+  .cart-footer { padding: 24px; border-top: 1px solid var(--border); }
+  .cart-subtotal { display: flex; justify-content: space-between; margin-bottom: 16px; }
+  .cart-subtotal span { font-size: 13px; }
+  .cart-subtotal strong { font-size: 16px; }
+  .btn-checkout { width: 100%; padding: 16px; background: var(--dark); color: #fff; border: none; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Jost', sans-serif; transition: background .2s; }
+  .btn-checkout:hover { background: var(--gold); }
+
+  /* SEARCH */
+  .search-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 600; background: rgba(255,255,255,.97); backdrop-filter: blur(10px); padding: 20px 40px; border-bottom: 1px solid var(--border); display: none; align-items: center; gap: 16px; }
+  .search-bar.open { display: flex; }
+  .search-bar input { flex: 1; border: none; border-bottom: 2px solid var(--dark); padding: 10px 0; font-family: 'Cormorant Garamond', serif; font-size: 22px; outline: none; background: none; }
+  .search-bar button { background: none; border: none; cursor: pointer; font-size: 20px; color: var(--muted); }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--dark); color: #fff; padding: 14px 28px; font-size: 12px; letter-spacing: 1px; z-index: 700; transition: transform .4s ease; border-radius: 2px; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* WHATSAPP */
+  .wa-btn { position: fixed; bottom: 28px; right: 28px; width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; text-decoration: none; z-index: 400; box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .2s; }
+  .wa-btn:hover { transform: scale(1.1); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 900px) { .footer-inner { grid-template-columns: 1fr 1fr; gap: 30px; } .reviews-grid { grid-template-columns: 1fr 1fr; } .trust-inner { grid-template-columns: repeat(2, 1fr); } .banner-grid { grid-template-columns: 1fr; } .banner-item { aspect-ratio: 4/3; } }
+  @media (max-width: 768px) { header { padding: 0 20px; } nav { display: none; } .hamburger { display: block; } .mobile-nav.open { display: block; } .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } .products-section { padding: 0 20px 50px; } .hero-content { padding: 0 30px; } .cat-strip { padding: 40px 20px; } .cart-drawer { width: 100%; right: -100%; } .footer-inner { grid-template-columns: 1fr; gap: 30px; } .reviews-grid { grid-template-columns: 1fr; } .trust-inner { grid-template-columns: 1fr 1fr; } .subscribe-form { flex-direction: column; } .video-track { padding: 10px 20px 20px; } }
+</style>
+</head>
+<body>
+
+<div class="announcement-bar">
+  <span class="marquee">Sister Brand of TEF Group &nbsp;&nbsp;|&nbsp;&nbsp; Styled Over 20,000 Clients &nbsp;&nbsp;|&nbsp;&nbsp; Free Shipping Across India &nbsp;&nbsp;|&nbsp;&nbsp; Sister Brand of TEF Group &nbsp;&nbsp;|&nbsp;&nbsp; Styled Over 20,000 Clients &nbsp;&nbsp;|&nbsp;&nbsp; Free Shipping Across India</span>
+</div>
+
+<div class="search-bar" id="searchBar">
+  <input type="text" placeholder="Search for kurtas, dresses, co-ord sets…" id="searchInput">
+  <button onclick="closeSearch()">✕</button>
+</div>
+
+<header>
+  <div class="header-inner">
+    <button class="hamburger" onclick="toggleMobileNav()">☰</button>
+    <a href="#" class="logo">Tervies Dummy Website</a>
+    <nav>
+      <a href="#">Home</a>
+      <div class="nav-dropdown"><a href="#">Shop by Collection ▾</a>
+        <div class="dropdown-menu"><a href="#">The Summer Diaries</a><a href="#">Nazmè</a><a href="#">Khwaab-Zaa</a><a href="#">Forest of Manifestations</a></div>
+      </div>
+      <div class="nav-dropdown"><a href="#">Shop by Style ▾</a>
+        <div class="dropdown-menu"><a href="#">Kurta Pant Sets</a><a href="#">Co-Ord Sets</a><a href="#">Kaftans</a><a href="#">Sharara &amp; Garara Sets</a><a href="#">Blouses &amp; Skirts</a><a href="#">Dresses</a><a href="#">Shirts</a><a href="#">Dhoti &amp; Skirt Drapes</a><a href="#">Blazer Sets</a></div>
+      </div>
+      <div class="nav-dropdown"><a href="#">Shop by Category ▾</a>
+        <div class="dropdown-menu"><a href="#">Indian</a><a href="#">Western</a><a href="#">Indo Western</a></div>
+      </div>
+      <a href="#">Collection</a>
+      <div class="nav-dropdown"><a href="#">Personal Styling ▾</a>
+        <div class="dropdown-menu"><a href="#">Wedding Styling &amp; Curation</a><a href="#">Anytime Styling Needs</a></div>
+      </div>
+      <a href="#" class="sale">SALE</a>
+    </nav>
+    <div class="header-icons">
+      <button onclick="openSearch()">🔍</button>
+      <button>👤</button>
+      <button class="cart-badge" onclick="openCart()">🛒<span id="cartCount">0</span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#">Home</a><a href="#">Shop by Collection</a><a href="#">Shop by Style</a>
+    <a href="#">Shop by Category</a><a href="#">Collection</a><a href="#">Personal Styling</a>
+    <a href="#" style="color:#c0392b">SALE</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="heroSlider">
+  <div class="hero-slide active"><div class="bg"></div>
+    <div class="hero-content"><div class="tag">New Collection — Summer 2025</div><h1>Designer, Affordable Silhouettes for the Extraordinary You</h1><p>Discover our exclusive range of Indo Western outfits that blend traditional charm with contemporary elegance.</p><a href="#" class="btn-primary">Shop the Collection</a><a href="#" class="btn-outline">View Lookbook</a></div>
+  </div>
+  <div class="hero-slide"><div class="bg"></div>
+    <div class="hero-content"><div class="tag">The Summer Diaries</div><h1>Breezy Silhouettes for Sun-Kissed Days</h1><p>Lightweight fabrics and vibrant hues crafted for the modern Indian woman on the go.</p><a href="#" class="btn-primary">Explore Now</a><a href="#" class="btn-outline">View All</a></div>
+  </div>
+  <div class="hero-slide"><div class="bg"></div>
+    <div class="hero-content"><div class="tag">Khwaab-Zaa Collection</div><h1>Where Dreams Meet Drapes</h1><p>Luxurious fabrics, thoughtful silhouettes — designed for the woman who celebrates herself every day.</p><a href="#" class="btn-primary">Discover the Dream</a><a href="#" class="btn-outline">New Arrivals</a></div>
+  </div>
+  <div class="hero-arrows"><button onclick="changeSlide(-1)">‹</button><button onclick="changeSlide(1)">›</button></div>
+  <div class="hero-dots"><span class="active" onclick="goSlide(0)"></span><span onclick="goSlide(1)"></span><span onclick="goSlide(2)"></span></div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cat-strip">
+  <div class="cat-strip-inner">
+    <h2>Designer, Affordable Silhouettes for the Extraordinary YOU.</h2>
+    <div class="cat-grid">
+      <a href="#" class="cat-item"><div class="cat-img bg1">👘</div><div class="cat-label">Kurta Pant Sets</div></a>
+      <a href="#" class="cat-item"><div class="cat-img bg2">👗</div><div class="cat-label">Co-Ord Sets</div></a>
+      <a href="#" class="cat-item"><div class="cat-img bg3">🥻</div><div class="cat-label">Kaftans</div></a>
+      <a href="#" class="cat-item"><div class="cat-img bg4">👚</div><div class="cat-label">Sharara Sets</div></a>
+      <a href="#" class="cat-item"><div class="cat-img bg5">🧥</div><div class="cat-label">Blazer Sets</div></a>
+      <a href="#" class="cat-item"><div class="cat-img bg6">👙</div><div class="cat-label">Blouses &amp; Skirts</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- BANNERS -->
+<div class="banner-grid">
+  <div class="banner-item"><div class="banner-bg"></div><div class="banner-emoji">🌸</div><div class="banner-overlay"></div><div class="banner-text"><div class="tag">New Launch</div><h3>The Summer Diaries</h3><a href="#">Shop Collection →</a></div></div>
+  <div class="banner-item"><div class="banner-bg"></div><div class="banner-emoji">🌊</div><div class="banner-overlay"></div><div class="banner-text"><div class="tag">Best Seller</div><h3>Neon Pink Co-Ord Set</h3><a href="#">Shop Now →</a></div></div>
+  <div class="banner-item"><div class="banner-bg"></div><div class="banner-emoji">🌿</div><div class="banner-overlay"></div><div class="banner-text"><div class="tag">Latest Drop</div><h3>White Crinkled Cotton Co-Ord</h3><a href="#">Explore →</a></div></div>
+</div>
+
+<!-- NEW ARRIVALS -->
+<section>
+  <div class="section-header"><div class="eyebrow">Just In</div><h2>New Arrivals</h2></div>
+  <div class="products-section"><div class="products-inner">
+    <div class="product-grid" id="newArrivalsGrid"></div>
+    <div class="view-all-wrap"><a href="#" class="btn-view-all">View All New Arrivals</a></div>
+  </div></div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-icon">⚡</div><h4>Quick Dispatch</h4><p>Orders shipped within 24–48 hours</p></div>
+    <div class="trust-item"><div class="trust-icon">🔄</div><h4>Easy Returns</h4><p>Hassle-free returns within 7 days</p></div>
+    <div class="trust-item"><div class="trust-icon">📦</div><h4>Free Shipping Across India</h4><p>Free delivery on all orders across India</p></div>
+    <div class="trust-item"><div class="trust-icon">✂️</div><h4>Custom Fitting</h4><p>Tailored to your measurements on request</p></div>
+  </div>
+</div>
+
+<!-- ===== FEATURED VIDEOS ===== -->
+<section class="videos-section">
+  <div class="section-header">
+    <div class="eyebrow">Watch &amp; Shop</div>
+    <h2>Featured Videos</h2>
+  </div>
+  <div class="video-slider-outer">
+    <button class="video-slide-btn vprev" onclick="slideVideos(-1)">‹</button>
+    <div class="video-slider-wrap">
+      <div class="video-track" id="videoTrack">
+
+        <!-- Now Playing Card -->
+        <div class="video-card now-playing" onclick="openVideoModal(0)">
+          <div class="video-thumb-inner">
+            <div class="video-thumb-bg" style="background:linear-gradient(180deg,#1a3a1a 0%,#2d6a2d 40%,#4aaa4a 100%)"></div>
+            <div class="video-overlay"></div>
+            <div class="now-playing-badge">Now Playing</div>
+            <div class="play-btn">▶</div>
+            <button class="mute-btn" onclick="event.stopPropagation()" title="Mute">🔇</button>
+          </div>
+          <div class="now-playing-card">
+            <div class="npc-thumb">🖤</div>
+            <div class="npc-info"><h4>Black Crinkled Cotton Co-Ord Set</h4><p>Rs. 2,060.00</p></div>
+            <span class="npc-arrow">›</span>
+          </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="video-card" onclick="openVideoModal(1)">
+          <div class="video-thumb-inner">
+            <div class="video-thumb-bg" style="background:linear-gradient(180deg,#2a1a10 0%,#8c5520 40%,#d4a060 100%)"></div>
+            <div class="video-overlay"></div>
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="video-card" onclick="openVideoModal(2)">
+          <div class="video-thumb-inner">
+            <div class="video-thumb-bg" style="background:linear-gradient(180deg,#2a1a28 0%,#8c408c 40%,#d4a0d4 100%)"></div>
+            <div class="video-overlay"></div>
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+
+        <!-- Video 4 -->
+        <div class="video-card" onclick="openVideoModal(3)">
+          <div class="video-thumb-inner">
+            <div class="video-thumb-bg" style="background:linear-gradient(180deg,#1a2210 0%,#507030 40%,#90b460 100%)"></div>
+            <div class="video-overlay"></div>
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+
+        <!-- Video 5 -->
+        <div class="video-card" onclick="openVideoModal(4)">
+          <div class="video-thumb-inner">
+            <div class="video-thumb-bg" style="background:linear-gradient(180deg,#28200a 0%,#806010 40%,#c0a030 100%)"></div>
+            <div class="video-overlay"></div>
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+
+        <!-- Video 6 -->
+        <div class="video-card" onclick="openVideoModal(5)">
+          <div class="video-thumb-inner">
+            <div class="video-thumb-bg" style="background:linear-gradient(180deg,#101828 0%,#203060 40%,#4060b0 100%)"></div>
+            <div class="video-overlay"></div>
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <button class="video-slide-btn vnext" onclick="slideVideos(1)">›</button>
+  </div>
+  <div class="video-dots" id="videoDots">
+    <span class="active" onclick="gotoVideoSlide(0)"></span>
+    <span onclick="gotoVideoSlide(1)"></span>
+    <span onclick="gotoVideoSlide(2)"></span>
+    <span onclick="gotoVideoSlide(3)"></span>
+    <span onclick="gotoVideoSlide(4)"></span>
+    <span onclick="gotoVideoSlide(5)"></span>
+  </div>
+</section>
+
+<!-- VIDEO MODAL -->
+<div class="vmodal-overlay" id="vmodalOverlay" onclick="closeVideoModal(event)">
+  <div class="vmodal" id="vmodalBox" onclick="event.stopPropagation()">
+    <button class="vmodal-close" onclick="closeVideoModal()">✕</button>
+    <div class="vmodal-screen">
+      <div class="vmodal-bg" id="vmodalBg"></div>
+      <div class="vmodal-play" id="vmodalEmoji">▶</div>
+    </div>
+    <div class="vmodal-info">
+      <h4 id="vmodalTitle">Product Name</h4>
+      <p id="vmodalPrice">Rs. 0.00</p>
+    </div>
+  </div>
+</div>
+
+<!-- BEST SELLERS -->
+<section>
+  <div class="section-header"><div class="eyebrow">Customer Favourites</div><h2>Best Sellers</h2></div>
+  <div class="products-section"><div class="products-inner">
+    <div class="product-grid" id="bestSellersGrid"></div>
+    <div class="view-all-wrap"><a href="#" class="btn-view-all">View All Best Sellers</a></div>
+  </div></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="reviews-inner">
+    <div class="section-header" style="padding-top:0"><div class="eyebrow">Testimonials</div><h2>Worn &amp; Loved by 20k+ Loyal Patrons</h2></div>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="review-stars">★★★★☆</div><div class="review-text">"Super comfortable yet stylish — perfect for office and outings. The fabric quality is exceptional."</div><div class="review-author">— Tarini</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"Finally found a brand that understands Indian body types. Every outfit fits like it was made for me."</div><div class="review-author">— Tamanna</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"This product exceeded my expectations! The detailing and stitching are beautiful. So many compliments!"</div><div class="review-author">— Amrita</div></div>
+      <div class="review-card"><div class="review-stars">★★★★☆</div><div class="review-text">"Absolutely loved the fabric and fit. Wore it to a family function and received many compliments."</div><div class="review-author">— Randeep</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"The Indo Western collection is stunning. Each piece tells a story — truly designer-quality at amazing prices."</div><div class="review-author">— Isha</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"I ordered three kurta sets and each arrived beautifully packed. Will definitely be a repeat customer!"</div><div class="review-author">— Priya</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<div class="subscribe-section">
+  <div class="subscribe-inner">
+    <h3>Subscribe to Our Emails</h3>
+    <p>Be the first to know about new collections, exclusive offers and styling tips.</p>
+    <div class="subscribe-form"><input type="email" placeholder="Enter your email address" id="emailInput"><button onclick="subscribeEmail()">Subscribe</button></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-footer">Tervies Dummy Website</span>
+      <p>With over 14 years of design expertise, Tervies Dummy Website brings timeless elegance to every silhouette. Rooted in body inclusivity and refined craftsmanship, our affordable designer clothes celebrate every curve with confidence and grace.</p>
+      <div class="social-links"><a href="#">f</a><a href="#">📷</a><a href="#">P</a><a href="#">W</a></div>
+    </div>
+    <div class="footer-col"><h4>Designer Wear</h4><a href="#">Kurta Pant Sets</a><a href="#">Co-Ord Sets</a><a href="#">Kaftans</a><a href="#">Sharara &amp; Garara Sets</a><a href="#">Blouses &amp; Skirts</a><a href="#">Dresses</a><a href="#">Blazer Sets</a></div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="#">Returns &amp; Exchanges</a><a href="#">Shipping Policy</a><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">Contact Us</a><a href="#">Read Blogs</a></div>
+    <div class="footer-col"><h4>Contact Us</h4><div class="footer-contact"><p>📍 Dummy Street, Near Demo Temple, Sec 49, Gurugram, Haryana 122018</p><br><p>📞 WhatsApp Only</p><br><p>✉️ info@terviesdummy.com</p><br><p><strong style="color:#fff">Company:</strong> Tervies Dummy Pvt. Ltd.</p></div></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025, Tervies Dummy Website. All rights reserved.</p>
+    <div class="payment-icons"><span>Visa</span><span>Mastercard</span><span>UPI</span><span>RuPay</span><span>NetBanking</span></div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header"><h3>Your Cart</h3><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty" id="cartEmpty"><div style="font-size:40px">🛒</div><p>Your cart is empty</p></div></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-subtotal"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
+    <button class="btn-checkout">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919999999999" class="wa-btn" target="_blank" title="WhatsApp">💬</a>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== PRODUCTS =====
+const products = {
+  newArrivals: [
+    { id:1, name:"Neon Pink Chambray Cotton Co-Ord Set with Tapered Pants", price:3999, emoji:"👗", color:"#f9d5e5", stars:5, reviews:3 },
+    { id:2, name:"White Crinkled Cotton Co-Ord Set", price:2940, emoji:"👘", color:"#f5f5f5", stars:5, reviews:3 },
+    { id:3, name:"White Cotton Linen Lotus Kurta Set", price:3885, emoji:"🥻", color:"#fff8f0", stars:5, reviews:5 },
+    { id:4, name:"Mustard Yellow Crinkled Cotton Kurta Set", price:3299, emoji:"👚", color:"#fff3cd", stars:4, reviews:1 },
+    { id:5, name:"Powder Pink Butterfly Cotton Co-Ord Set", price:2800, emoji:"🌸", color:"#fce4ec", stars:5, reviews:4 },
+    { id:6, name:"Slate Blue Butterfly Cotton Co-Ord Set", price:2800, emoji:"💙", color:"#e3f2fd", stars:5, reviews:4 },
+    { id:7, name:"Mint Lime Butterfly Cotton Co-Ord Set", price:2800, emoji:"🌿", color:"#e8f5e9", stars:5, reviews:4 },
+    { id:8, name:"Neon Yellow Chambray Cotton Co-Ord Set", price:3999, emoji:"💛", color:"#fffde7", stars:0, reviews:0 },
+  ],
+  bestSellers: [
+    { id:9, name:"White Italian Cotton Kaftan with Pants", price:3299, emoji:"🤍", color:"#f5f5f5", stars:5, reviews:6 },
+    { id:10, name:"Yellow Cotton Kurta Pant Set for Women", price:3499, emoji:"🌻", color:"#fffde7", stars:5, reviews:2 },
+    { id:11, name:"Crop Shirt — Sunlit Amber", price:1999, emoji:"🧡", color:"#fff3e0", stars:5, reviews:1, badge:"Best Seller" },
+    { id:12, name:"Pink Cotton Striped Kaftan Dress", price:2499, emoji:"🌺", color:"#fce4ec", stars:0, reviews:0 },
+    { id:13, name:"Yellow Cotton Striped Kaftan Dress", price:2499, emoji:"🌞", color:"#fffde7", stars:0, reviews:0 },
+    { id:14, name:"Black Italian Cotton Kaftan with Pants", price:3299, emoji:"🖤", color:"#f5f5f5", stars:0, reviews:0 },
+    { id:15, name:"Blue Cotton Kurta Pant Set for Women", price:3499, emoji:"💙", color:"#e3f2fd", stars:0, reviews:0 },
+    { id:16, name:"Pink Cotton Kurta Pant Set for Women", price:3499, emoji:"🩷", color:"#fce4ec", stars:0, reviews:0 },
+  ]
+};
+
+const videoData = [
+  { title:"Black Crinkled Cotton Co-Ord Set", price:"Rs. 2,060.00", bg:"linear-gradient(180deg,#1a3a1a 0%,#2d6a2d 40%,#4aaa4a 100%)", emoji:"🖤" },
+  { title:"Blue Cotton Striped Kaftan Dress", price:"Rs. 2,499.00", bg:"linear-gradient(180deg,#2a1a10 0%,#8c5520 40%,#d4a060 100%)", emoji:"👗" },
+  { title:"Neon Pink Chambray Cotton Co-Ord Set", price:"Rs. 2,920.00", bg:"linear-gradient(180deg,#2a1a28 0%,#8c408c 40%,#d4a0d4 100%)", emoji:"🌸" },
+  { title:"Mint Lime Butterfly Cotton Co-Ord Set", price:"Rs. 2,110.00", bg:"linear-gradient(180deg,#1a2210 0%,#507030 40%,#90b460 100%)", emoji:"🌿" },
+  { title:"Mint Lime Cotton Linen Lotus Kurta Set", price:"Rs. 2,920.00", bg:"linear-gradient(180deg,#28200a 0%,#806010 40%,#c0a030 100%)", emoji:"🥻" },
+  { title:"White Crinkled Cotton Co-Ord Set", price:"Rs. 2,940.00", bg:"linear-gradient(180deg,#101828 0%,#203060 40%,#4060b0 100%)", emoji:"🤍" },
+];
+
+let cart = [];
+
+function renderStars(n) {
+  if (!n) return '<span style="color:var(--muted);font-size:11px">No reviews yet</span>';
+  let s = '';
+  for(let i=1;i<=5;i++) s += i<=n ? '★' : '☆';
+  return s;
+}
+
+function renderProducts(grid, items) {
+  document.getElementById(grid).innerHTML = items.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        <div class="placeholder-img" style="background:${p.color}">
+          <span style="font-size:60px">${p.emoji}</span>
+          <span class="lbl">Tervies</span>
+        </div>
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+        <div class="product-actions">
+          <button class="btn-add-cart" onclick="addToCart(${p.id},'${p.name.replace(/'/g,"\\'")}',${p.price},'${p.emoji}')">Add to Cart</button>
+          <button class="btn-wishlist">♡</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <div class="product-stars">${renderStars(p.stars)}${p.reviews>0?`<span>(${p.reviews})</span>`:''}</div>
+        <div class="product-price">₹${p.price.toLocaleString('en-IN')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderProducts('newArrivalsGrid', products.newArrivals);
+renderProducts('bestSellersGrid', products.bestSellers);
+
+// ===== CART =====
+function addToCart(id, name, price, emoji) {
+  const ex = cart.find(i=>i.id===id);
+  if(ex) ex.qty++; else cart.push({id,name,price,emoji,qty:1});
+  updateCart(); showToast('✓ Added to cart'); openCart();
+}
+function removeFromCart(id) { cart = cart.filter(i=>i.id!==id); updateCart(); }
+function updateCart() {
+  const count = cart.reduce((a,i)=>a+i.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  const body = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooter');
+  if(cart.length===0){ body.innerHTML='<div class="cart-empty"><div style="font-size:40px">🛒</div><p>Your cart is empty</p></div>'; footer.style.display='none'; return; }
+  footer.style.display='block';
+  const total = cart.reduce((a,i)=>a+i.price*i.qty,0);
+  body.innerHTML = cart.map(i=>`
+    <div class="cart-item">
+      <div class="cart-item-img">${i.emoji}</div>
+      <div class="cart-item-info"><h4>${i.name.substring(0,38)}…</h4><p>Qty: ${i.qty}</p><div class="cart-item-price">₹${(i.price*i.qty).toLocaleString('en-IN')}</div></div>
+      <button class="cart-item-remove" onclick="removeFromCart(${i.id})">✕</button>
+    </div>`).join('');
+  document.getElementById('cartTotal').textContent = '₹'+total.toLocaleString('en-IN');
+}
+function openCart(){ document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); }
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); }
+
+// ===== HERO SLIDER =====
+let slideIdx=0;
+const slides = document.querySelectorAll('.hero-slide');
+const heroDots = document.querySelectorAll('.hero-dots span');
+function goSlide(n){ slides[slideIdx].classList.remove('active'); heroDots[slideIdx].classList.remove('active'); slideIdx=(n+slides.length)%slides.length; slides[slideIdx].classList.add('active'); heroDots[slideIdx].classList.add('active'); }
+function changeSlide(d){ goSlide(slideIdx+d); }
+setInterval(()=>changeSlide(1),5000);
+
+// ===== VIDEO SLIDER =====
+let vIdx = 0;
+const VCARD_W = 276; // card + gap approx
+function updateVideoDots(){
+  document.querySelectorAll('#videoDots span').forEach((d,i)=>d.classList.toggle('active',i===vIdx));
+}
+function slideVideos(dir){
+  const track = document.getElementById('videoTrack');
+  const cards = track.querySelectorAll('.video-card');
+  const max = Math.max(0, cards.length - 4);
+  vIdx = Math.min(Math.max(vIdx+dir,0), max);
+  track.style.transform = `translateX(-${vIdx * VCARD_W}px)`;
+  updateVideoDots();
+}
+function gotoVideoSlide(n){
+  vIdx = n;
+  document.getElementById('videoTrack').style.transform = `translateX(-${vIdx * VCARD_W}px)`;
+  updateVideoDots();
+}
+
+// ===== VIDEO MODAL =====
+function openVideoModal(idx){
+  const v = videoData[idx];
+  document.getElementById('vmodalBg').style.background = v.bg;
+  document.getElementById('vmodalEmoji').textContent = v.emoji;
+  document.getElementById('vmodalTitle').textContent = v.title;
+  document.getElementById('vmodalPrice').textContent = v.price;
+  document.getElementById('vmodalOverlay').classList.add('open');
+}
+function closeVideoModal(e){
+  if(!e || e.target===document.getElementById('vmodalOverlay'))
+    document.getElementById('vmodalOverlay').classList.remove('open');
+}
+
+// ===== SEARCH =====
+function openSearch(){ document.getElementById('searchBar').classList.add('open'); document.getElementById('searchInput').focus(); }
+function closeSearch(){ document.getElementById('searchBar').classList.remove('open'); }
+
+// ===== MOBILE NAV =====
+function toggleMobileNav(){ document.getElementById('mobileNav').classList.toggle('open'); }
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),3000); }
+
+// ===== SUBSCRIBE =====
+function subscribeEmail(){ const v=document.getElementById('emailInput').value; if(!v||!v.includes('@')){ showToast('Please enter a valid email'); return; } showToast('🎉 Thank you for subscribing!'); document.getElementById('emailInput').value=''; }
+
+// ===== WISHLIST =====
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('btn-wishlist')){
+    e.target.textContent = e.target.textContent==='♡'?'♥':'♡';
+    e.target.style.color = e.target.textContent==='♥'?'var(--pink)':'';
+    showToast(e.target.textContent==='♥'?'♥ Added to wishlist':'Removed from wishlist');
+  }
+});
+</script>
+</body>
+</html>
